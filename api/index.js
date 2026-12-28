@@ -1,3 +1,4 @@
+require('pg');
 const app = require('../src/app');
 const { sequelize } = require('../src/models');
 
