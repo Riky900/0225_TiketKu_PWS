@@ -151,6 +151,23 @@ module.exports = {
         tags: ['Rute'],
         summary: 'Update rute (Admin)',
         parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: {
+                  jenis: { type: 'string', enum: ['bus', 'kereta'], example: 'kereta' },
+                  operator: { type: 'string', example: 'KAI Argo Dwipangga' },
+                  asal: { type: 'string', example: 'Solo Balapan' },
+                  tujuan: { type: 'string', example: 'Gambir' },
+                  durasi_menit: { type: 'integer', example: 400 }
+                }
+              }
+            }
+          }
+        },
         responses: { 200: { description: 'Rute diperbarui' } }
       },
       delete: {
@@ -214,6 +231,25 @@ module.exports = {
         tags: ['Jadwal'],
         summary: 'Update jadwal (Admin)',
         parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: {
+                  rute_id: { type: 'integer', example: 1 },
+                  tanggal: { type: 'string', example: '2026-12-30' },
+                  jam_berangkat: { type: 'string', example: '09:00:00' },
+                  jam_tiba: { type: 'string', example: '16:00:00' },
+                  kelas: { type: 'string', example: 'Eksekutif' },
+                  harga: { type: 'number', example: 375000 },
+                  kapasitas: { type: 'integer', example: 40 }
+                }
+              }
+            }
+          }
+        },
         responses: { 200: { description: 'Jadwal diperbarui' } }
       },
       delete: {
@@ -271,6 +307,24 @@ module.exports = {
         tags: ['Pesanan'],
         summary: 'Ubah data penumpang (status menunggu_pembayaran)',
         parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['data_penumpang'],
+                properties: {
+                  data_penumpang: {
+                    type: 'array',
+                    items: { type: 'object', properties: { nama: { type: 'string' } } },
+                    example: [{ nama: 'Budi Update' }, { nama: 'Ani Update' }]
+                  }
+                }
+              }
+            }
+          }
+        },
         responses: { 200: { description: 'Data penumpang diperbarui' } }
       },
       delete: {
@@ -290,7 +344,26 @@ module.exports = {
     },
     '/users/me': {
       get: { tags: ['Users'], summary: 'Lihat profil sendiri', responses: { 200: { description: 'Profil pengguna' } } },
-      put: { tags: ['Users'], summary: 'Update profil sendiri', responses: { 200: { description: 'Profil diperbarui' } } }
+      put: {
+        tags: ['Users'],
+        summary: 'Update profil sendiri',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: {
+                  nama: { type: 'string', example: 'Budi Santoso Updated' },
+                  no_hp: { type: 'string', example: '081299998888' },
+                  password: { type: 'string', example: 'passwordbaru123' }
+                }
+              }
+            }
+          }
+        },
+        responses: { 200: { description: 'Profil diperbarui' } }
+      }
     },
     '/users': {
       get: {
@@ -299,7 +372,29 @@ module.exports = {
         parameters: [{ name: 'q', in: 'query', schema: { type: 'string' } }],
         responses: { 200: { description: 'Daftar pengguna' } }
       },
-      post: { tags: ['Users'], summary: 'Tambah pengguna (Admin)', responses: { 201: { description: 'Pengguna dibuat' } } }
+      post: {
+        tags: ['Users'],
+        summary: 'Tambah pengguna (Admin)',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['nama', 'email', 'no_hp', 'password'],
+                properties: {
+                  nama: { type: 'string', example: 'Siti Aminah' },
+                  email: { type: 'string', example: 'siti@tiketku.com' },
+                  no_hp: { type: 'string', example: '081234567891' },
+                  password: { type: 'string', example: 'password123' },
+                  role: { type: 'string', enum: ['user', 'admin'], example: 'user' }
+                }
+              }
+            }
+          }
+        },
+        responses: { 201: { description: 'Pengguna dibuat' } }
+      }
     },
     '/users/{id}': {
       get: {
@@ -312,6 +407,21 @@ module.exports = {
         tags: ['Users'],
         summary: 'Update pengguna / role (Admin)',
         parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: {
+                  nama: { type: 'string', example: 'Siti Aminah Updated' },
+                  no_hp: { type: 'string', example: '081234567899' },
+                  role: { type: 'string', enum: ['user', 'admin'], example: 'admin' }
+                }
+              }
+            }
+          }
+        },
         responses: { 200: { description: 'Pengguna diperbarui' } }
       },
       delete: {
